@@ -64,8 +64,10 @@ export interface paths {
         };
         /**
          * Windows for a period
-         * @description Windows with slots and occupancy. A student sees only «free / taken» and their
-         *     own bookings, not other students' names (REG-QUEUE-2 §6.1).
+         * @description Windows with slots and occupancy. An assistant receives only windows they host
+         *     (REG-QUEUE-2 §6.2, interpretation for issue #13); a teacher receives all matching windows
+         *     (§6.3). A student sees all matching windows and only «free / taken» and their own bookings,
+         *     not other students' names (§6.1). An assistant with no matching windows receives an empty array.
          */
         get: operations["listWindows"];
         put?: never;
