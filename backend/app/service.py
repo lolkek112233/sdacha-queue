@@ -207,10 +207,12 @@ class Service:
             me = self._user(c, user_id)  # first who asks, then what (episode 4 of the case log)
             if date_to < date_from:
                 return []
-            rows = c.execute(
-                "SELECT * FROM windows WHERE starts_at < ? AND ends_at > ? ORDER BY starts_at",
-                (to_db(hi), to_db(lo)),
-            ).fetchall()
+            sql = "SELECT * FROM windows WHERE starts_at < ? AND ends_at > ?"
+            args = [to_db(hi), to_db(lo)]
+            if me["role"] == "assistant":  # §6.2: scope the list to the host
+                sql += " AND host_id = ?"
+                args.append(me["id"])
+            rows = c.execute(sql + " ORDER BY starts_at", args).fetchall()
             now = now or self.now()
             return [self._window_out(c, w, me, now) for w in rows]
 
